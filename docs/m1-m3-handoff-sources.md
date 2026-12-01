@@ -28,7 +28,7 @@ carried.
 | J514S window/identity hardening | siliconforest-m1n1 `b86594b7726de5b650ae2b707b5bb5fdee246dae` | Chris Kearney's work, contributed here under MIT: DART SID bound in src/dart.c; register/UUID checks in src/kboot.c; Python regression test. |
 | T8122 26.6.2 ISP heap | omacom/m1n1 `bd5a2348806923e4139bc300f05b8df887bc06d3` (carried as SF `61999909`) | MIT at source; Scott Jones's authorship and supplied sign-off/coauthor retained. |
 | ISP segment-list hardening | siliconforest-m1n1 `2f6117a3b2450c1cc3befb7afa9fcdecb5a0cf40` | Chris Kearney's work, contributed here under MIT: src/isp.c and its Python test. |
-| T8122 external-firmware marker | GehrmannSolutions/omarchy-m3-air `5f0d61514cf2bf2ec598850bcca4e007c0c1f083`, boot/m1n1-aurora-t8122-dcpext.patch | MIT; Marius Gehrmann's additional notice is retained in 3rdparty_licenses/LICENSE.Marius-Gehrmann. No supplied Signed-off-by; none invented. |
+| T8122 external-firmware marker | GehrmannSolutions/sigmaos-m3-air `5f0d61514cf2bf2ec598850bcca4e007c0c1f083`, boot/m1n1-aurora-t8122-dcpext.patch | MIT; Marius Gehrmann's additional notice is retained in 3rdparty_licenses/LICENSE.Marius-Gehrmann. No supplied Signed-off-by; none invented. |
 | Transactional T8122 marker and ASC-list validation | siliconforest-m1n1 `1ecaa8c59d55e0b51275f6ebc063808c2c70bd21` | Chris Kearney's work, contributed here under MIT: src/kboot.c and its Python regression tests. |
 | DART host-test extraction boundary | siliconforest-m1n1 `04fe540ef7fa58404145eb28ec40f1af0906d21e` | Chris Kearney's work, contributed here under MIT: the test fixture correction only. |
 | T600x route admission and legacy fallback | siliconforest-m1n1 `24a133ffae06d2b8598173329953ba802a82ca46`, `99817310f70204e3dc469c3ec0c53f94a008a292`, `a28c2231045abc6695e6d8302bcdb5100805d202` | Chris Kearney's adaptation, contributed here under MIT, of Andreas Fernandez's (Ante, GitHub @Ante042) MIT proposal https://github.com/aurora-silicon/m1n1/pull/33: src/kboot.c and its Python regression tests. |
@@ -37,7 +37,7 @@ Repository links for these source revisions are
 [Omacom](https://github.com/omacom/m1n1),
 [Aurora Silicon](https://github.com/aurora-silicon/m1n1),
 [SiliconForest](https://github.com/iconidentify/siliconforest-m1n1), and
-[Marius's public patch](https://github.com/GehrmannSolutions/omarchy-m3-air/blob/5f0d61514cf2bf2ec598850bcca4e007c0c1f083/boot/m1n1-aurora-t8122-dcpext.patch).
+[Marius's public patch](https://github.com/GehrmannSolutions/sigmaos-m3-air/blob/5f0d61514cf2bf2ec598850bcca4e007c0c1f083/boot/m1n1-aurora-t8122-dcpext.patch).
 
 ## Admission and compatibility
 
