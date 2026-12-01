@@ -5,7 +5,8 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-make\nmake test
+make
+make test
 ```
 
 ## Rules
