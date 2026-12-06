@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Host harness for the production Rust ADT parser.
 #![allow(non_camel_case_types)]
 

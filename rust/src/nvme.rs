@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 use crate::println;
 use alloc::boxed::Box;
 use core::cmp::min;
