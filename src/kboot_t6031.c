@@ -109,8 +109,8 @@ void dt_t6031_fw_uuids(void *dt)
     if (fdt_setprop(dt, chosen, property, list, len))
         printf("FDT: %s: could not add /chosen/%s\n", tag, property);
     else
-        printf("FDT: %s: %d of %d firmware image UUIDs in /chosen/%s\n", tag,
-               found, (int)ARRAY_SIZE(fw_nubs), property);
+        printf("FDT: %s: %d of %d firmware image UUIDs in /chosen/%s\n", tag, found,
+               (int)ARRAY_SIZE(fw_nubs), property);
 }
 
 #define FACTS_NODE     "asahi,t6031-facts"

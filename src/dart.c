@@ -171,7 +171,9 @@ static void dart_gen3_tlb_invalidate(dart_dev_t *dart)
                  "dsb ish\n"
                  ".inst 0xd50881bf\n" /* tlbi vale1os, xzr */
                  "dsb osh\n"
-                 : : "r"(lo), "r"(hi), "r"(dart->tlbi_aperture) : "memory");
+                 :
+                 : "r"(lo), "r"(hi), "r"(dart->tlbi_aperture)
+                 : "memory");
 }
 
 const struct dart_params dart_t8020 = {
@@ -253,12 +255,10 @@ static dart_dev_t *dart_gen3_adopt_adt(int node, uintptr_t base, int device, boo
     int tlbi_node = adt_path_offset_trace(adt, "/arm-io/dart-tlbi-aperture", tlbi_path);
     u64 aperture, size, offset;
     u32 sid_count;
-    if (tlbi_node < 0 ||
-        adt_get_reg(adt, tlbi_path, "reg", 0, &aperture, &size) < 0 ||
+    if (tlbi_node < 0 || adt_get_reg(adt, tlbi_path, "reg", 0, &aperture, &size) < 0 ||
         ADT_GETPROP(adt, node, "tlbi-aperture-offset", &offset) < 0 ||
-        ADT_GETPROP(adt, node, "sid-count", &sid_count) < 0 ||
-        sid_count > 256 || (u32)device >= sid_count || size < 16 ||
-        offset > size - 16 || (offset & 15)) {
+        ADT_GETPROP(adt, node, "sid-count", &sid_count) < 0 || sid_count > 256 ||
+        (u32)device >= sid_count || size < 16 || offset > size - 16 || (offset & 15)) {
         printf("dart: invalid Gen3 SID/TLBI metadata\n");
         return NULL;
     }
@@ -268,9 +268,8 @@ static dart_dev_t *dart_gen3_adopt_adt(int node, uintptr_t base, int device, boo
     u32 sid_config = read32(base + DART_T8110_TCR_OFF + 4 * device);
     u32 enabled = read32(base + DART_T8110_ENABLE_STREAMS + 4 * (device >> 5));
     u32 ttbr = read32(base + DART_T8110_TTBR_OFF + 4 * device);
-    if (((config >> 24) & 15) != 14 || version != 0x300 ||
-        (sid_config & 15) != 1 || !(enabled & BIT(device & 31)) ||
-        !(ttbr & DART_T8110_TTBR_VALID)) {
+    if (((config >> 24) & 15) != 14 || version != 0x300 || (sid_config & 15) != 1 ||
+        !(enabled & BIT(device & 31)) || !(ttbr & DART_T8110_TTBR_VALID)) {
         printf("dart: Gen3 stream %d is not an active two-level 16K stream\n", device);
         return NULL;
     }
@@ -294,8 +293,8 @@ static dart_dev_t *dart_gen3_adopt_adt(int node, uintptr_t base, int device, boo
     snprintf(prop, sizeof(prop), "vm-base-%d", device);
     if (ADT_GETPROP(adt, node, prop, &dart->vm_base) < 0)
         ADT_GETPROP(adt, node, "vm-base", &dart->vm_base);
-    printf("dart: adopted Gen3 SID %d at 0x%lx, root %p, TLBI route %u%s\n", device,
-           base, dart->l1[0], dart->tlbi_route, dart->locked ? " (locked)" : "");
+    printf("dart: adopted Gen3 SID %d at 0x%lx, root %p, TLBI route %u%s\n", device, base,
+           dart->l1[0], dart->tlbi_route, dart->locked ? " (locked)" : "");
     return dart;
 }
 
@@ -582,12 +581,12 @@ dart_dev_t *dart_init_fdt_locked(void *dt, u32 phandle, int device)
 
 static bool dart_table_in_dram(u64 page, u64 base, u64 size)
 {
-    return page && !(page & (SZ_16K - 1)) && size >= SZ_16K &&
-           base <= UINT64_MAX - size && page >= base && page - base <= size - SZ_16K;
+    return page && !(page & (SZ_16K - 1)) && size >= SZ_16K && base <= UINT64_MAX - size &&
+           page >= base && page - base <= size - SZ_16K;
 }
 
-int dart_collect_locked_tables(dart_dev_t *dart, u64 dram_base, u64 dram_size,
-                               u64 *pages, size_t capacity, size_t *count)
+int dart_collect_locked_tables(dart_dev_t *dart, u64 dram_base, u64 dram_size, u64 *pages,
+                               size_t capacity, size_t *count)
 {
     const u64 address_mask = GENMASK(37, 10);
     u64 entries[SZ_16K / sizeof(u64)];
@@ -595,16 +594,14 @@ int dart_collect_locked_tables(dart_dev_t *dart, u64 dram_base, u64 dram_size,
     if (!count)
         return -1;
     *count = 0;
-    if (!dart || dart->type != DART_T8110 || !dart->locked || !dart->keep ||
-        !pages || !capacity || dart->params->ttbr_count != 1 ||
+    if (!dart || dart->type != DART_T8110 || !dart->locked || !dart->keep || !pages || !capacity ||
+        dart->params->ttbr_count != 1 ||
         !dart_table_in_dram((u64)dart->l1[0], dram_base, dram_size))
         return -1;
     u32 tcr = read32(DART_TCR(dart));
     u32 ttbr = read32(DART_TTBR(dart, 0));
-    if (tcr != DART_T8110_TCR_TRANSLATE_ENABLE ||
-        !(ttbr & DART_T8110_TTBR_VALID) ||
-        (FIELD_GET(DART_T8110_TTBR_ADDR, ttbr) << DART_T8110_TTBR_SHIFT) !=
-            (u64)dart->l1[0])
+    if (tcr != DART_T8110_TCR_TRANSLATE_ENABLE || !(ttbr & DART_T8110_TTBR_VALID) ||
+        (FIELD_GET(DART_T8110_TTBR_ADDR, ttbr) << DART_T8110_TTBR_SHIFT) != (u64)dart->l1[0])
         return -1;
 
     /* Read table descriptors only after the complete root page is in DRAM. */

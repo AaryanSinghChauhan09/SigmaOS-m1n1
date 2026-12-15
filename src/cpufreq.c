@@ -569,8 +569,8 @@ static int t8152_cpufreq_init(void)
         return 0;
     int path[8];
     int node = adt_path_offset_trace(adt, "/arm-io/pmgr-child", path);
-    if (chip_id != T8152 || board_id != 0x24 || !adt_is_compatible(adt, 0, "J873gAP") ||
-        node < 0 || !adt_is_compatible(adt, node, "pmgr2,t8152"))
+    if (chip_id != T8152 || board_id != 0x24 || !adt_is_compatible(adt, 0, "J873gAP") || node < 0 ||
+        !adt_is_compatible(adt, node, "pmgr2,t8152"))
         return -1;
     u32 len;
     const u16 *maps = adt_getprop(adt, node, "reg-maps", &len);
@@ -596,11 +596,11 @@ static int t8152_cpufreq_init(void)
         if (!opps || !table_len || table_len % 8 || table_len / 8 + t8152_state0 > 32)
             return -1;
         for (u32 i = 0; i < table_len / 8; i++) {
-            if (!opps[2 * i] || opps[2 * i] > 5000000 ||
-                (i && opps[2 * i] <= opps[2 * (i - 1)]))
+            if (!opps[2 * i] || opps[2 * i] > 5000000 || (i && opps[2 * i] <= opps[2 * (i - 1)]))
                 return -1;
         }
-        t8152_clocks[c] = (struct t8152_clock){.reg = base + 0x20, .opps = opps, .count = table_len / 8};
+        t8152_clocks[c] =
+            (struct t8152_clock){.reg = base + 0x20, .opps = opps, .count = table_len / 8};
     }
     t8152_clocks_ready = true;
     return 0;
@@ -613,14 +613,13 @@ __attribute__((used, retain, noinline)) u64 cpufreq_get_cluster_hz(unsigned int 
     struct t8152_clock *c = &t8152_clocks[cluster];
     u64 raw = read64(c->reg);
     u32 state = raw & 31;
-    if ((raw & CLUSTER_PSTATE_BUSY) || state < t8152_state0 ||
-        state - t8152_state0 >= c->count)
+    if ((raw & CLUSTER_PSTATE_BUSY) || state < t8152_state0 || state - t8152_state0 >= c->count)
         return 0;
     return (u64)c->opps[2 * (state - t8152_state0)] * 1000;
 }
 
 __attribute__((used, retain, noinline)) int cpufreq_set_cluster_pstate(unsigned int cluster,
-                                                                   unsigned int pstate)
+                                                                       unsigned int pstate)
 {
     if (cluster >= 2 || t8152_cpufreq_init())
         return -1;
@@ -643,7 +642,6 @@ failed:
     return -1;
 }
 
-
 /*
  * iBoot hands T8140 over with the P cluster at P1 (744 MHz), where inflating a
  * 45 MB kernel Image takes ~2.3 s. cpufreq_init() leaves T8140 alone, so raise
@@ -662,8 +660,7 @@ void cpufreq_payload_boost(bool enable)
         return;
 
     if (enable)
-        t8140_inherited_pstate =
-            pstate_reg_to_pstate(read64(t8140_pcluster.base + CLUSTER_PSTATE));
+        t8140_inherited_pstate = pstate_reg_to_pstate(read64(t8140_pcluster.base + CLUSTER_PSTATE));
 
     u32 pstate = enable ? T8140_PAYLOAD_BOOST_PSTATE : t8140_inherited_pstate;
     if (set_pstate(&t8140_pcluster, pstate))
