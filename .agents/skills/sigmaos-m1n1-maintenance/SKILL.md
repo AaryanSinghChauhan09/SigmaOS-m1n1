@@ -1,6 +1,6 @@
 ---
 name: sigmaos-m1n1-maintenance
-description: Maintain SigmaOS-m1n1 (sigmaos): Maintain SigmaOS-m1n1 implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-m1n1 (sigmaos): Maintain SigmaOS-m1n1 implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-m1n1 Maintenance & Parity Skill
