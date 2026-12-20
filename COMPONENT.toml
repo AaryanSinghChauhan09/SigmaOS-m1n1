@@ -1,5 +1,6 @@
 [component]
 name = "m1n1"
+description = "> Forked from SigmaOS/m1n1 (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-m1n1"
 kind = "component"
 license = "GPL-3.0-or-later"
