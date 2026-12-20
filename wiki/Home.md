@@ -1,6 +1,6 @@
 # SigmaOS-m1n1
 
-SigmaOS -m1n1 component.
+> Forked from SigmaOS/m1n1 (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
