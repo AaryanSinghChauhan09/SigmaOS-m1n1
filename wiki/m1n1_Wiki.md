@@ -1,6 +1,6 @@
 # SigmaOS-m1n1 Component Wiki
 
-SigmaOS SigmaOS-m1n1 component
+m1n1 A17 bootloader port - Apple Silicon stage-1 bring-up (C core + Rust tooling)
 
 ## Overview
 
