@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-m1n1
-- **Description:** M1N1 bootloader component for SigmaOS
+- **Description:** m1n1 A17 bootloader port - Apple Silicon stage-1 bring-up (C core + Rust tooling)
 - **Implementation:** 21 source file(s), ~6608 LOC + 19 shell script(s), ~1110 LOC
 - **Language:** shell · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
+- **Last commit:** docs: normalize fork attribution + refresh README/wiki identity (2026-12-21)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
