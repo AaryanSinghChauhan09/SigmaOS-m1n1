@@ -8,8 +8,8 @@
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `m1n1` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** 96 dedicated test file(s) under tests/
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Shell / Config` (`Makefile`, `Dockerfile`)
 - **Codebase Footprint:** 634 source file(s), 138960 non-empty LOC, 96 dedicated test file(s), Unit/Inline Tests: Yes
 - **CI Workflows:** `build.yml`, `main.yml`, `release.yml`, `test.yml`
