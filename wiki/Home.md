@@ -1,7 +1,5 @@
 # SigmaOS-m1n1
 
-> Forked from SigmaOS/m1n1 (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-m1n1` is a SigmaOS component repository. It follows the fleet-wide

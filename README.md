@@ -1,7 +1,5 @@
 # fk-m1n1
 
-> Forked from SigmaOS/m1n1 (MIT). See `SIGMAOS_FORK.md`.
-
 ## Building
 
 You need an `aarch64-linux-gnu-gcc` cross-compiler toolchain (or a native one, if running on ARM64).
