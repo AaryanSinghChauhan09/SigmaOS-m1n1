@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-m1n1
 - **Description:** > Forked from SigmaOS/m1n1 (MIT). See `SIGMAOS_FORK.md`
-- **Implementation:** No source files detected (meta/docs only)
+- **Implementation:** 21 source file(s), ~6608 LOC + 19 shell script(s), ~1110 LOC
 - **Language:** shell · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 4
 - **Last commit:** docs: fix build/test gates in wiki staging and agent rules (2026-12-21)
