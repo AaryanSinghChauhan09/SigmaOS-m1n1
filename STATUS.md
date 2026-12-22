@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** M1N1 bootloader component for SigmaOS
+- **Description:** m1n1 A17 bootloader port - Apple Silicon stage-1 bring-up (C core + Rust tooling)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `m1n1` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
