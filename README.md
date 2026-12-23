@@ -84,7 +84,7 @@ Supported compression formats:
 
 ## License
 
-m1n1 is licensed under the MIT license, as included in the [LICENSE](LICENSE) file.
+SigmaOS-m1n1 is licensed GPL-3.0-or-later (see [LICENSE](LICENSE)). It derives from the MIT-licensed m1n1 project, copyright The Asahi Linux Contributors — that attribution is retained.
 
 The Aurora Silicon logo files have separate terms in
 [LICENSE.AURORA-LOGO](3rdparty_licenses/LICENSE.AURORA-LOGO).
