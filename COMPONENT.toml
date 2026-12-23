@@ -3,6 +3,7 @@ name = "SigmaOS-m1n1"
 description = "m1n1 A17 bootloader port - Apple Silicon stage-1 bring-up (C core + Rust tooling)"
 id = "sigmaos-m1n1"
 kind = "component"
+language = "python"
 license = "GPL-3.0-or-later"
 
 [component.metadata]
@@ -16,3 +17,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "GitHub Actions CI workflow present"
