@@ -1,5 +1,5 @@
 [component]
-name = "m1n1"
+name = "SigmaOS-m1n1"
 description = "m1n1 A17 bootloader port - Apple Silicon stage-1 bring-up (C core + Rust tooling)"
 id = "sigmaos-m1n1"
 kind = "component"
