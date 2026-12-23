@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 21 source file(s), ~6608 LOC + 19 shell script(s), ~1110 LOC
 - **Language:** shell · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs: sync component contract and agent status (2026-12-22)
+- **Last commit:** docs: align README license with GPL-3.0-or-later LICENSE (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
